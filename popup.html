@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindfulBreak — Emotional Wellness Companion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Top App Header (Centered Brand Layout) -->
+  <header class="app-header">
+    <div class="header-side-action left">
+      <button id="btn-quick-home" class="icon-btn" title="Return to Home View" aria-label="Return to Home">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+    </div>
+
+    <div class="brand-wrapper centered">
+      <img src="icons/icon48.png" alt="MindfulBreak Zen Logo" class="brand-logo" width="34" height="34">
+      <div class="brand-text">
+        <h1>MindfulBreak</h1>
+        <p class="brand-tagline">Emotional Wellness Companion</p>
+      </div>
+    </div>
+
+    <div class="header-side-action right">
+      <button id="btn-open-settings" class="icon-btn" title="Settings & Reset" aria-label="Settings and Reset Controls">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="app-nav" aria-label="Main Navigation">
+    <button class="nav-tab active" data-view="view-home">
+      <span class="nav-emoji">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-tab" data-view="view-reset">
+      <span class="nav-emoji">⏱️</span>
+      <span>Reset</span>
+    </button>
+    <button class="nav-tab" data-view="view-journal">
+      <span class="nav-emoji">📖</span>
+      <span>Journal</span>
+    </button>
+    <button class="nav-tab" data-view="view-resources">
+      <span class="nav-emoji">🌱</span>
+      <span>Care</span>
+    </button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <!-- VIEW 1: HOME (Mood Check-in & Daily Reflection) -->
+    <section id="view-home" class="view-panel active">
+      
+      <!-- Feature A: Mood Check-in -->
+      <div class="card centered-card">
+        <h2 class="card-title text-center">
+          <span class="feature-emoji">💖</span>
+          How are you feeling right now?
+        </h2>
+        <p class="card-desc text-center">Select your current feeling. Everything stays strictly on your device.</p>
+        
+        <div class="mood-grid" role="group" aria-label="Mood selection options">
+          <button class="mood-btn" data-mood="calm" aria-pressed="false">
+            <span class="mood-emoji">😌</span>
+            <span class="mood-label">Calm</span>
+          </button>
+          <button class="mood-btn" data-mood="okay" aria-pressed="false">
+            <span class="mood-emoji">🙂</span>
+            <span class="mood-label">Okay</span>
+          </button>
+          <button class="mood-btn" data-mood="stressed" aria-pressed="false">
+            <span class="mood-emoji">😣</span>
+            <span class="mood-label">Stressed</span>
+          </button>
+          <button class="mood-btn" data-mood="overwhelmed" aria-pressed="false">
+            <span class="mood-emoji">🤯</span>
+            <span class="mood-label">Overwhelmed</span>
+          </button>
+          <button class="mood-btn" data-mood="tired" aria-pressed="false">
+            <span class="mood-emoji">🥱</span>
+            <span class="mood-label">Tired</span>
+          </button>
+          <button class="mood-btn" data-mood="exhausted" aria-pressed="false">
+            <span class="mood-emoji">😫</span>
+            <span class="mood-label">Exhausted</span>
+          </button>
+          <button class="mood-btn" data-mood="sad" aria-pressed="false">
+            <span class="mood-emoji">🥺</span>
+            <span class="mood-label">Sad</span>
+          </button>
+          <button class="mood-btn" data-mood="anxious" aria-pressed="false">
+            <span class="mood-emoji">😰</span>
+            <span class="mood-label">Anxious</span>
+          </button>
+          <button class="mood-btn" data-mood="grateful" aria-pressed="false">
+            <span class="mood-emoji">🥰</span>
+            <span class="mood-label">Grateful</span>
+          </button>
+        </div>
+
+        <!-- Compassionate Feedback Box -->
+        <div id="mood-feedback-box" class="mood-feedback text-center" style="display: none; margin-top: 12px;">
+          <p id="mood-feedback-text" class="feedback-msg"></p>
+          <span id="mood-feedback-action" class="feedback-action" role="button" tabindex="0">Try a 1-minute reset</span>
+        </div>
+      </div>
+
+      <!-- Feature D: Daily Reflection -->
+      <div class="reflection-card centered-card">
+        <div class="reflection-header">
+          <span class="reflection-badge">✨ Daily Reflection</span>
+          <button id="btn-next-reflection" class="btn-link" title="See another gentle prompt">
+            Next prompt &rarr;
+          </button>
+        </div>
+        <p id="reflection-quote-text" class="reflection-text text-center">Loading gentle reflection...</p>
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: ONE-MINUTE RESET (Feature B) -->
+    <section id="view-reset" class="view-panel">
+      <div class="card centered-card">
+        <h2 class="card-title text-center">
+          <span class="feature-emoji">🧘</span>
+          One-Minute Reset
+        </h2>
+        <p class="card-desc text-center">A gentle 60-second breathing rhythm. Unhurried, completely optional.</p>
+
+        <div class="breathing-container">
+          <!-- Animated Circle Graphic -->
+          <div class="breath-circle-outer">
+            <div id="breath-circle" class="breath-circle-inner">
+              <span id="breath-phase-text" class="breath-phase-text">Ready</span>
+              <span id="breath-countdown" class="breath-countdown">1:00</span>
+            </div>
+          </div>
+
+          <p id="breath-instruction" class="breath-subtext">Click Start when you are ready to pause for a minute.</p>
+
+          <!-- Visual Progress Bar -->
+          <div class="progress-bar-wrapper" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+            <div id="breath-progress-fill" class="progress-bar-fill"></div>
+          </div>
+
+          <!-- Controls: Start, Pause, Stop, Restart, Skip -->
+          <div class="breath-controls">
+            <button id="btn-breath-start" class="btn btn-primary">Start</button>
+            <button id="btn-breath-pause" class="btn btn-secondary" style="display: none;">Pause</button>
+            <button id="btn-breath-resume" class="btn btn-primary" style="display: none;">Resume</button>
+            <button id="btn-breath-restart" class="btn btn-secondary" style="display: none;">Restart</button>
+            <button id="btn-breath-skip" class="btn btn-secondary">Skip</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PRIVATE THOUGHT JOURNAL (Feature C) -->
+    <section id="view-journal" class="view-panel">
+      <div class="card centered-card">
+        <h2 class="card-title text-center">
+          <span class="feature-emoji">✍️</span>
+          Private Thought Journal
+        </h2>
+        <p class="card-desc text-center">Write down anything on your mind. Stored locally on this device only when you choose.</p>
+
+        <div class="journal-privacy-notice">
+          <span style="font-size: 14px;">🔒</span>
+          <span>Stored in browser local storage. Never transmitted to any remote server or third party.</span>
+        </div>
+
+        <form id="journal-form" class="journal-form" style="margin-top: 10px;">
+          <textarea id="journal-input" class="journal-textarea" placeholder="What is currently on your mind? (Take all the time you need...)" maxlength="500"></textarea>
+          <div class="journal-actions">
+            <span id="journal-char-count" class="char-counter">0 / 500</span>
+            <button type="submit" id="btn-save-journal" class="btn btn-primary">Save Thought</button>
+          </div>
+        </form>
+
+        <h3 style="font-size: 12.5px; font-weight: 700; color: var(--color-forest); margin-top: 14px; margin-bottom: 6px; text-align: center;">
+          📝 Saved Thoughts
+        </h3>
+        <div id="journal-entries-container" class="journal-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: WELLBEING RESOURCES (Feature E) -->
+    <section id="view-resources" class="view-panel">
+      <div class="card centered-card">
+        <h2 class="card-title text-center">
+          <span class="feature-emoji">🌿</span>
+          Everyday Wellbeing Ideas
+        </h2>
+        <p class="card-desc text-center">Gentle, practical actions to support yourself during a full day.</p>
+
+        <div class="resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">🪟</div>
+            <div class="resource-info">
+              <h4>Change your scenery</h4>
+              <p>Step away from screens for three minutes, gaze out a window, or take a short breath of fresh air.</p>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">💧</div>
+            <div class="resource-info">
+              <h4>Gentle nourishment</h4>
+              <p>Drink a warm tea or a glass of water. Notice the temperature and physical sensation.</p>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">🌱</div>
+            <div class="resource-info">
+              <h4>Release physical tension</h4>
+              <p>Gently drop your shoulders away from your ears, unclench your jaw, and loosen your hands.</p>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-icon">💬</div>
+            <div class="resource-info">
+              <h4>Reach out to someone trusted</h4>
+              <p>Sharing how you feel with a kind friend, colleague, or loved one can soften difficult moments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety & Non-clinical Disclaimer -->
+      <div class="disclaimer-card text-center">
+        <div class="disclaimer-title text-center" style="justify-content: center;">
+          <span>🛡️</span>
+          Important Care Note
+        </div>
+        <p>MindfulBreak is designed for informal everyday relaxation and mindful pauses. It is not a diagnostic, clinical, or crisis-response tool, and is not a substitute for professional healthcare or therapy. If you need urgent emotional support, please reach out to qualified healthcare providers or local professional support lines.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SETTINGS & RESET CONTROLS (Feature F) -->
+    <section id="view-settings" class="view-panel">
+      <div class="card centered-card">
+        <h2 class="card-title text-center">
+          <span class="feature-emoji">⚙️</span>
+          Reset & Privacy Controls
+        </h2>
+        <p class="card-desc text-center">Manage what is stored on this browser.</p>
+
+        <div class="settings-group">
+          <!-- Reset Mood -->
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h4>🔄 Reset Mood Selection</h4>
+              <p>Clears your active mood selection from the home view.</p>
+            </div>
+            <button id="btn-reset-mood" class="btn btn-secondary">Clear Mood</button>
+          </div>
+
+          <!-- Clear All Journal Entries -->
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h4>🗑️ Clear Journal Entries</h4>
+              <p>Permanently deletes all saved thoughts stored locally.</p>
+            </div>
+            <button id="btn-clear-journal" class="btn btn-danger">Clear All</button>
+          </div>
+
+          <!-- Return to Home -->
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <h4>🏠 Return Home</h4>
+              <p>Go back to the main check-in dashboard.</p>
+            </div>
+            <button id="btn-settings-back-home" class="btn btn-primary">Home</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage Explanation Card -->
+      <div class="card centered-card" style="font-size: 12px; color: var(--color-text-muted); text-align: center;">
+        <h4 style="color: var(--color-forest); margin-bottom: 4px; font-weight: 700;">💾 Where is data stored?</h4>
+        <p>All inputs are stored only in your local browser sandbox via <code>chrome.storage.local</code>. Data never leaves your computer, and we have no servers, telemetry, or remote analytics.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Delete Confirmation Modal Dialog -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Confirm Deletion</h3>
+      <p id="modal-desc" class="modal-body">Are you sure you want to permanently delete all saved journal thoughts? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-modal-confirm" class="btn btn-danger">Yes, Delete All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-message" class="toast-msg" role="status" aria-live="polite">Settings updated</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
